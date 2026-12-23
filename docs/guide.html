@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>iXring User Guide</title>
+<style>
+	:root {
+		--bg: #23272c;
+		--raised: #30353b;
+		--card: #2b3036;
+		--line: #3a4047;
+		--rule: #2e3339;
+		--text: #f2f4f6;
+		--muted: #9aa0a6;
+		--label: #99c1f1;
+		--accent: #4a90ec;
+		--warn: #ffa94d;
+		--good: #3dd68c;
+		--maxw: 820px;
+	}
+	* { box-sizing: border-box; }
+	html { scroll-behavior: smooth; }
+	body {
+		margin: 0;
+		background: var(--bg);
+		color: var(--text);
+		font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+		-webkit-font-smoothing: antialiased;
+	}
+	a { color: var(--label); text-decoration: none; }
+	a:hover { text-decoration: underline; }
+	.wrap { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 0; max-width: 1180px; margin: 0 auto; }
+	nav.side {
+		position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+		padding: 28px 20px 40px; border-right: 1px solid var(--rule);
+	}
+	nav.side .brand { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 4px; }
+	nav.side .brand span { color: var(--accent); }
+	nav.side .tag { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+	nav.side a { display: block; color: var(--muted); padding: 5px 0; font-size: 14.5px; }
+	nav.side a:hover { color: var(--text); text-decoration: none; }
+	nav.side .grouphead { color: var(--label); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; margin: 20px 0 6px; font-weight: 600; }
+	main { padding: 40px 48px 120px; min-width: 0; }
+	main > section { max-width: var(--maxw); margin-bottom: 8px; padding-bottom: 36px; border-bottom: 1px solid var(--rule); }
+	main > section:last-child { border-bottom: none; }
+	h1 { font-size: 32px; letter-spacing: -0.02em; margin: 0 0 6px; }
+	h2 { font-size: 24px; letter-spacing: -0.01em; margin: 40px 0 14px; padding-top: 8px; }
+	h3 { font-size: 18px; margin: 28px 0 10px; color: var(--text); }
+	p { margin: 0 0 14px; }
+	.lede { font-size: 18px; color: var(--muted); }
+	ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 18px 0; }
+	ol.steps > li {
+		counter-increment: step; position: relative; padding: 2px 0 16px 46px; margin: 0;
+	}
+	ol.steps > li::before {
+		content: counter(step); position: absolute; left: 0; top: 0;
+		width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff;
+		display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;
+	}
+	ol.steps > li::after {
+		content: ""; position: absolute; left: 14px; top: 34px; bottom: 2px; width: 2px; background: var(--line);
+	}
+	ol.steps > li:last-child::after { display: none; }
+	ol.steps b { color: var(--text); }
+	ul { margin: 0 0 14px; padding-left: 22px; }
+	li { margin: 4px 0; }
+	code, .ui {
+		font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em;
+		background: var(--raised); padding: 1px 6px; border-radius: 5px; color: #e7ecf2;
+	}
+	.ui { font-family: inherit; font-weight: 600; color: var(--text); background: var(--raised); }
+	figure.shot {
+		margin: 18px 0; border: 1.5px dashed var(--line); border-radius: 12px; background: var(--raised);
+		min-height: 180px; display: flex; align-items: center; justify-content: center; text-align: center;
+		color: var(--muted); font-size: 14px; padding: 24px; flex-direction: column; gap: 6px;
+	}
+	figure.shot::before { content: "\1F4F7"; font-size: 24px; opacity: 0.7; }
+	figure.shot .cap { color: var(--muted); }
+	figure.shot .cap b { color: var(--text); font-weight: 600; }
+	.note, .tip, .important {
+		border-left: 3px solid var(--line); background: var(--card); border-radius: 0 10px 10px 0;
+		padding: 12px 16px; margin: 18px 0; font-size: 15px;
+	}
+	.note { border-left-color: var(--accent); }
+	.tip { border-left-color: var(--good); }
+	.important { border-left-color: var(--warn); }
+	.note b, .tip b, .important b { color: var(--text); }
+	.kicker { color: var(--label); font-weight: 600; font-size: 13px; }
+	table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 15px; }
+	th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+	th { color: var(--label); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+	td:first-child { white-space: nowrap; color: var(--text); font-weight: 600; }
+	td b { color: var(--text); }
+	.pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 20px; background: var(--raised); color: var(--muted); margin-left: 6px; }
+	.toc { margin: 26px 0 4px; }
+	.toc-group { margin-bottom: 24px; }
+	.toc-group > h3 { margin: 0 0 10px; font-size: 13px; color: var(--label); text-transform: uppercase; letter-spacing: 0.06em; }
+	.toc .row { display: grid; grid-template-columns: 180px 1fr; gap: 14px; align-items: baseline; padding: 11px 14px; margin: 7px 0; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; }
+	.toc .row:hover { border-color: var(--accent); text-decoration: none; }
+	.toc .row b { color: var(--text); font-size: 15.5px; }
+	.toc .row span { color: var(--muted); font-size: 14px; }
+	.toc .num { color: var(--accent); font-weight: 700; margin-right: 8px; }
+	@media (max-width: 560px) { .toc .row { grid-template-columns: 1fr; gap: 3px; } }
+	hr { border: none; border-top: 1px solid var(--rule); margin: 28px 0; }
+	.topbar { display: none; }
+	@media (max-width: 820px) {
+		.wrap { grid-template-columns: 1fr; }
+		nav.side { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--rule); }
+		main { padding: 24px 20px 90px; }
+		h1 { font-size: 26px; }
+	}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="side">
+	<div class="brand"><span>i</span>X<span>ring</span></div>
+	<div class="tag">User guide</div>
+	<a href="#contents">Contents</a>
+	<a href="#overview">Overview</a>
+	<a href="#connect">Getting connected</a>
+	<div class="grouphead">Walkthroughs</div>
+	<a href="#practice">Practice</a>
+	<a href="#match">Joining a match</a>
+	<a href="#director">Match Director setup</a>
+	<div class="grouphead">Reference</div>
+	<a href="#live">The live screen</a>
+	<a href="#targets">Targets and faces</a>
+	<a href="#weather">Weather and density altitude</a>
+	<a href="#integrity">Shot integrity</a>
+	<a href="#settings">Settings</a>
+	<a href="#privacy">Privacy</a>
+</nav>
+
+<main>
+
+<section id="contents">
+	<h1><span style="color: var(--accent)">i</span>Xring user guide</h1>
+	<p class="lede">iXring turns an iPhone, iPad or Apple Watch into the scoring and match-running side of a ShotMarker electronic target. It shows your shots as they land, keeps the score, runs full matches, and reads the weather at the line, all on your own device.</p>
+
+	<div class="toc">
+		<div class="toc-group">
+			<h3>Getting started</h3>
+			<a class="row" href="#overview"><b><span class="num">1</span>Overview</b><span>What iXring is, what you need, and the three ways to shoot.</span></a>
+			<a class="row" href="#connect"><b><span class="num">2</span>Getting connected</b><span>Joining the target's Wi-Fi, and the demo server for trying it out.</span></a>
+		</div>
+		<div class="toc-group">
+			<h3>Walkthroughs</h3>
+			<a class="row" href="#practice"><b><span class="num">3</span>Practice</b><span>Set up a string, fire, and keep or discard the session.</span></a>
+			<a class="row" href="#match"><b><span class="num">4</span>Joining a match</b><span>Follow your target in a director's match, from joining to the export.</span></a>
+			<a class="row" href="#director"><b><span class="num">5</span>Match Director setup</b><span>Build a match from the first plan to cleaning up the access point.</span></a>
+		</div>
+		<div class="toc-group">
+			<h3>Reference</h3>
+			<a class="row" href="#live"><b><span class="num">6</span>The live screen</b><span>The target, the shot strip, the action bar and the dock.</span></a>
+			<a class="row" href="#targets"><b><span class="num">7</span>Targets and faces</b><span>The faces the app carries, and how each one scores.</span></a>
+			<a class="row" href="#weather"><b><span class="num">8</span>Weather and density altitude</b><span>Kestrel, the phone barometer, and online weather.</span></a>
+			<a class="row" href="#integrity"><b><span class="num">9</span>Shot integrity</b><span>The sealed record, and checking a relay on the phone.</span></a>
+			<a class="row" href="#settings"><b><span class="num">10</span>Settings</b><span>Every setting, from your name to the demo load.</span></a>
+			<a class="row" href="#privacy"><b><span class="num">11</span>Privacy</b><span>What stays on the device, and the one thing that leaves it.</span></a>
+		</div>
+	</div>
+</section>
+
+<section id="overview">
+	<h2>Overview</h2>
+
+	<h3>What you need</h3>
+	<ul>
+		<li>An iPhone or iPad. The Apple Watch app follows along once the phone is set up.</li>
+		<li>A ShotMarker acoustic target and its access point, the small box that makes the range Wi-Fi.</li>
+		<li>Optionally, a Kestrel weather meter with LiNK, read over Bluetooth, for wind and conditions at the firing point.</li>
+	</ul>
+
+	<h3>The three ways to shoot</h3>
+	<p>From the home screen, once you are on the target's Wi-Fi, you choose one of three:</p>
+	<ul>
+		<li><b>Practice</b> on your own target: choose a face and a string, fire, and keep the session or let it go.</li>
+		<li><b>Join a match</b> that a director is running: your phone follows your target, saves every shot, and scores it.</li>
+		<li><b>Match Director</b>: set up a match from scratch, send it to the access point, and start and stop each relay.</li>
+	</ul>
+
+	<figure class="shot"><span class="cap"><b>Screenshot:</b> the home screen, connected, showing Join match, Start practice and Match Director.</span></figure>
+
+	<div class="tip"><b>Trying it without a target.</b> iXring includes a connection to ShotMarker's demo server, so you can see every part of the app work before you reach the range. The <a href="#practice">practice walkthrough</a> uses it.</div>
+</section>
+
+<section id="connect">
+	<h2>Getting connected</h2>
+	<p>A ShotMarker access point makes its own open Wi-Fi network. Nothing about the connection is encrypted, because the access point speaks a plain WebSocket; this is the target's design, not the app's.</p>
+	<ol class="steps">
+		<li>Power up the ShotMarker access point at the range.</li>
+		<li>On the phone, open <b>Settings, Wi-Fi</b> and join the target's network.</li>
+		<li>Open iXring. The home screen shows <span class="ui">Connected</span> with the access point's address, for example <code>192.168.100.1</code>.</li>
+		<li>If it does not connect, tap <span class="ui">Change</span> and type the address your access point shows.</li>
+	</ol>
+	<figure class="shot"><span class="cap"><b>Screenshot:</b> the home screen showing Connected and the access point address, with Change.</span></figure>
+	<div class="note"><b>The demo server.</b> To try the app away from the range, use ShotMarker's demo server at <code>172.104.26.4:4000</code>. It accepts simulated shots, so a practice with Demo mode on behaves like the real thing. On the demo server the admin password is supplied for you; a real access point still asks for it.</div>
+</section>
+
+<section id="practice">
+	<h2>Walkthrough: a practice session</h2>
+	<p>Practice is for your own target, on your own clock. You pick a face and a string, fire, and at the end decide whether to keep the session.</p>
+
+	<h3>Setting it up</h3>
+	<ol class="steps">
+		<li>On the home screen, tap <span class="ui">Start practice</span>.</li>
+		<li>Choose <b>Single practice</b> for one shooter on the target, or <b>Pair</b> for two sharing it.</li>
+		<li>Pick the <b>Target</b> on the access point you are shooting.</li>
+		<li>Set the <b>Discipline</b>: F-Class, Fullbore, Sling, or <b>As set</b> to leave the target as it is.</li>
+		<li>Set the <b>Distance</b>, from 300 to 1000 yards. The face updates to match.</li>
+		<li>Check the <b>Face</b> shown, for example <i>NRA Long Range FC, 1000 yd, scored 10 and X</i>. Tap <span class="ui">Change</span> to pick another.</li>
+		<li>Name the session, or accept the suggested name.</li>
+		<li>Set the <b>String</b> length: 5, 10, 15 or 20 record shots, or unlimited.</li>
+		<li>Set the <b>Sighters</b>: none, or two convertible, the usual F-Class pair you may convert to record.</li>
+		<li>Decide whether to <b>Clear target first</b>. On, the face starts clean and the shots already on it are kept in ShotMarker's own archive.</li>
+		<li>On the demo server, turn on <b>Demo mode</b> to get a Fire button that puts one simulated shot on the target per tap.</li>
+		<li>Tap <span class="ui">Start practice</span>.</li>
+	</ol>
+	<figure class="shot"><span class="cap"><b>Screenshot:</b> the Single practice setup screen with target, discipline, distance, face, string and sighters.</span></figure>
+
+	<h3>While you shoot</h3>
+	<p>The live screen shows the target with each shot as it lands, numbered in order. Above it a strip holds the score of every shot, and the running total, for example <span class="ui">196&ndash;8X</span>. Below the target, once there are enough shots, a panel shows the group size, the vertical and horizontal spread, the mean velocity and the extremes.</p>
+	<ul>
+		<li>With <b>two convertible sighters</b>, fire your sighters, then before the third shot decide whether to convert the second alone, convert both, or keep them as sighters. A sheet over the target offers the choice.</li>
+		<li>A shot the app is unsure about carries a small <b>?</b>, for example an odd velocity. Tap it, or <span class="ui">Details</span>, to see why.</li>
+		<li>Tap <span class="ui">DA</span> at the bottom right to show the density altitude from the weather you have set.</li>
+	</ul>
+	<figure class="shot"><span class="cap"><b>Screenshot:</b> the live screen during a practice, shot strip at the top, target with numbered shots, stats below.</span></figure>
+
+	<h3>Ending the session</h3>
+	<ol class="steps">
+		<li>Tap the stop button at the top right.</li>
+		<li>The <b>End practice</b> sheet shows a summary: shots, strings, mean velocity, vertical spread.</li>
+		<li>Add a <b>Name</b> and any <b>Notes</b>, your load, the wind, what you were trying.</li>
+		<li>Tap <span class="ui">Save</span> to keep it, or <span class="ui">Discard</span> to throw it away. Discard asks once more before deleting the shots.</li>
+	</ol>
+	<p>Saved sessions go to the <b>Log</b> and into the CSV export, so you can read them later or on a computer.</p>
+	<figure class="shot"><span class="cap"><b>Screenshot:</b> the End practice sheet with the summary, name, notes, Discard and Save.</span></figure>
+</section>
+
+<section id="match">
+	<h2>Walkthrough: joining a match</h2>
+	<p>When a director is running a match on the access point, you join it rather than starting anything. Your phone follows your target, and every shot is saved on its own; there is nothing for you to start or stop.</p>
+
+	<h3>Before you join</h3>
+	<p>Set your name and role once, under <a href="#settings">Settings</a>. <b>Match role</b> is how you join: <b>Competitor</b> if you are shooting the relay, <b>Spectator</b> if you are watching. The role decides who may read a relay's weather, so set it honestly; a competitor is locked out of their own relay's conditions.</p>
+
+	<h3>Joining and shooting</h3>
+	<ol class="steps">
+		<li>Join the target's Wi-Fi and open iXring.</li>
+		<li>On the home screen tap <span class="ui">Join match</span>.</li>
+		<li>Confirm you are on the right target. Your shots now count against the match's face and rules.</li>
+		<li>Shoot your sighters and record shots as the match's sighter mode allows. Under two convertible sighters, convert the second or both before your third shot; under unlimited sighters, tap <span class="ui">Begin record</span> when you are ready.</li>
+		<li>Watch the strip and the score build. A questionable shot shows a <b>?</b> you can tap for the reason.</li>
+	</ol>
+	<figure class="shot"><span class="cap"><b>Screenshot:</b> the live screen during a match, following your target, with the match score.</span></figure>
+
+	<div class="important"><b>Weather is hidden during a match.</b> While a relay you are shooting is live, the app does not show conditions, so no one reads the wind off a phone on the line. It returns when the relay ends.</div>
+
+	<h3>After the relay</h3>
+	<p>Your shots are in the <b>Log</b> and the export, the same as a practice. The director starts and stops each relay; your phone follows whatever they send.</p>
+</section>
+
+<section id="director">
+	<h2>Walkthrough: Match Director, start to finish</h2>
+	<p>The Match Director tools let one person set up a whole match, send it to the access point, and run each relay. You can build the plan at home, before you reach the range, and apply it when you connect.</p>
+	<p>A plan lives on your phone, not on the target or any server. Open <span class="ui">Match Director</span> from the home screen to reach the readiness hub, where you pick a plan and move to the task you came to do.</p>
+	<figure class="shot"><span class="cap"><b>Screenshot:</b> the Match Director hub, with Match plans, Access point, and the other cards.</span></figure>
+
+	<h3>1. Start or choose a plan</h3>
+	<ol class="steps">
+		<li>In the <b>Match plans</b> card at the top, tap <span class="ui">New plan</span> to start one, <span class="ui">Import</span> to bring one in, or pick an existing plan.</li>
+		<li><span class="ui">Programme template</span> gives you a multi-day, multi-relay skeleton to adjust.</li>
+	</ol>
+
+	<h3>2. Define the match</h3>
+	<p>Open <b>Match setup</b> from the hub, then work from its two tabs, <b>Match</b> and <b>Competitors</b>. A readiness list shows each part as Done, Missing or Check.</p>
+	<p>On the <b>Match</b> tab:</p>
+	<ul>
+		<li><b>Name</b> the match. Saved sessions and the scoring screens carry the name.</li>
+		<li><b>Format and firing</b>: string fire or pair fire, the number of record shots, and the time allowed per record shot.</li>
+		<li><b>Distance and target</b>: the distance and the face everyone shoots, for example NRA Long Range FC at 1000 yards.</li>
+		<li><b>Days and relays</b>: how many days, how many relays each, and each relay's sighter mode, unlimited or two convertible.</li>
+	</ul>
+	<figure class="shot"><span class="cap"><b>Screenshot:</b> the Match setup screen, Match tab, with format, distance, and days and relays.</span></figure>
+
+	<h3>3. Enter the competitors</h3>
+	<p>On the <b>Competitors</b> tab:</p>
+	<ul>
+		<li><b>Classes</b>: the classes shooting, and the face each class uses if it differs.</li>
+		<li><b>Entries</b>: each shooter's name and class.</li>
+		<li><b>Squadding</b>: which target and position each shooter is on. iXring can squad automatically from the line.</li>
+	</ul>
+	<figure class="shot"><span class="cap"><b>Screenshot:</b> the Competitors screen with classes, entries and squadding.</span></figure>
+
+	<h3>4. Connect and number the targets</h3>
+	<ol class="steps">
+		<li>Connect to the access point. The hub shows its address, firmware and the number of targets, and whether it is locked.</li>
+		<li>Under <b>Number the targets</b>, give each connected target the number shooters see, so the plan's target numbers line up with the physical targets.</li>
+	</ol>
+
+	<h3>5. Send and start</h3>
+	<ol class="steps">
+		<li>On the hub, the <b>Send and start</b> button reads, for example, <span class="ui">Send and start Day 1 &middot; Relay 1</span>.</li>
+		<li>It squads if needed and sends the settings, the classes and competitors, and the relay start in one message to the access point.</li>
+		<li>If the access point is locked, it asks for the admin password first. On the demo server the password is supplied for you. iXring never stores the password; it keeps only a hash to check against.</li>
+	</ol>
+	<div class="note"><b>Run the match appears only when there is a match to run.</b> With no plan set up and no match on the access point, the day, relay and start controls are hidden, so the hub does not offer to start a relay with nothing behind it.</div>
+
+	<h3>6. Run the relays</h3>
+	<p>Once a match is set up, the <b>Run the match</b> card shows the days as tabs and the day's relays, each with its sighter mode, and a start button. Only this screen starts and stops a match; the shooters' phones follow it.</p>
+	<ul>
+		<li><span class="ui">Start Day 1 &middot; Relay 1</span> begins the relay.</li>
+		<li>When it is running, you get the next relay and an end control.</li>
+	</ul>
+	<figure class="shot"><span class="cap"><b>Screenshot:</b> Run the match, with the day tabs, relays, and the Start button.</span></figure>
+
+	<h3>7. Check the shots and export</h3>
+	<ul>
+		<li><b>Shot integrity</b>: <span class="ui">Check shot integrity now</span> re-solves every shot from its own sensor timings and verifies the sealed record, all on the phone. A relay checks itself as it ends. See <a href="#integrity">Shot integrity</a>.</li>
+		<li><b>Match director export</b> writes every target this phone witnessed, for the day, to a file you can share.</li>
+	</ul>
+
+	<h3>8. Clean up the access point</h3>
+	<p>The <b>Clean up the access point</b> card clears what a match leaves behind. Deleting cannot be undone, so save a backup first; ShotMarker's own Settings can restore it.</p>
+	<ul>
+		<li><b>Saved strings</b>: keep the last few months, or delete all.</li>
+		<li><b>Event data</b>: delete the matches and aggregates, the competitors, or the classes.</li>
+	</ul>
+	<div class="tip"><b>Deleting the matches resets the access point.</b> Clearing the matches also turns event mode off, so the access point returns to practice rather than sitting in an empty event.</div>
+</section>
+
+<section id="live">
+	<h2>The live screen</h2>
+	<p>The live screen is where you watch and score, in practice or a match. It is the one screen drawn at full size, so the target is as large as the device allows.</p>
+
+	<h3>Reading the target</h3>
+	<ul>
+		<li>Each shot appears where it struck, numbered in the order fired. Older shots fade so the latest stand out.</li>
+		<li>A shot that lands off the current view is drawn as a small marker clipped to the edge.</li>
+		<li>Pinch and drag to zoom and pan the target. A long hold locks the view so it stops re-fitting; another unlocks it.</li>
+	</ul>
+
+	<h3>The strip and the score</h3>
+	<p>Above the target, the strip holds every shot's value in order, with the running total and, in a match, the match name. A shot marked <b>X?</b> or with a <b>?</b> is one the app flags as questionable. The line under the strip names the last shot, its velocity, and any flag.</p>
+
+	<h3>The action bar</h3>
+	<p>Along the bottom sit the controls:</p>
+	<table>
+		<tr><th>Control</th><th>What it does</th></tr>
+		<tr><td>Bull</td><td>The view mode: Recent shots, All, or a left or right group. It cycles as you tap.</td></tr>
+		<tr><td>Select box</td><td>Draws a box to read a group within it.</td></tr>
+		<tr><td>All / lock</td><td>Locks the view onto all shots.</td></tr>
+		<tr><td>Fire <span class="pill">demo only</span></td><td>On the demo server, sends one simulated shot.</td></tr>
+		<tr><td>DA</td><td>Shows the density altitude from your weather.</td></tr>
+	</table>
+	<p>Below the bar, a <b>dock</b> of target tiles lets you step between the targets on the access point; the one you are on is largest. On a tablet the tiles grow to fill the wider row.</p>
+	<figure class="shot"><span class="cap"><b>Screenshot:</b> the action bar and the dock of targets at the foot of the live screen.</span></figure>
+
+	<h3>Questionable shots and diagnostics</h3>
+	<p>iXring checks each shot against the rest of the string, its velocity and its angle, and flags one that stands apart. Tapping a flag, or <span class="ui">Details</span>, opens a diagnostics page that shows the sensor measurements behind the shot, so you can judge it yourself.</p>
+</section>
+
+<section id="targets">
+	<h2>Targets and faces</h2>
+	<p>A <b>face</b> is the scoring target drawn under your shots, with its rings and its scoring. The face you pick sets how a shot scores and how the target is drawn. iXring carries the faces used in F-Class and target rifle, and picks up any custom faces the access point serves.</p>
+
+	<h3>Choosing a face</h3>
+	<p>In practice and in match setup, the face follows the discipline and distance you choose, and you can change it directly. The chosen face names its distance and its scoring, for example <i>scored 10 and X</i>.</p>
+
+	<h3>The faces</h3>
+	<table>
+		<tr><th>Face</th><th>Use</th><th>Scoring</th></tr>
+		<tr><td>NRA Long Range FC</td><td>F-Class at 800 to 1000 yards.</td><td>10 and X</td></tr>
+		<tr><td>Mid-Range MR-1FC</td><td>F-Class at 600 yards.</td><td>10 and X</td></tr>
+		<tr><td>NRA LRFC at 0.8 scale</td><td>The long-range F-Class face reduced, for shorter ranges.</td><td>10 and X</td></tr>
+		<tr><td>ICFRA 5V (1000)</td><td>International long range.</td><td>5 and V</td></tr>
+		<tr><td>ICFRA 5V, V2 Finale</td><td>The V2 points-series finale face.</td><td>5 and V</td></tr>
+		<tr><td>Australian Match Rifle (FC)</td><td>Match rifle, F-Class scoring.</td><td>10 and X</td></tr>
+	</table>
+	<p>Scoring is either <b>10 and X</b>, the F-Class rings where the X is the inner tiebreak, or <b>5 and V</b>, the international rings where the V is the inner. The face decides which, so your scores read in the terms of the discipline you shoot.</p>
+
+	<div class="note"><b>Custom faces.</b> If your access point serves its own target faces, iXring loads them when you connect, so they appear in the list alongside the built-in ones.</div>
+	<figure class="shot"><span class="cap"><b>Screenshot:</b> the face picker, showing the available target faces.</span></figure>
+</section>
+
+<section id="weather">
+	<h2>Weather and density altitude</h2>
+	<p>iXring can show the temperature, humidity, pressure and density altitude at the firing point, and record them with each shot in practice. There are three sources, and you choose how much the app reaches out.</p>
+	<table>
+		<tr><th>Source</th><th>How it reads</th><th>Leaves the device?</th></tr>
+		<tr><td>Kestrel meter</td><td>Over Bluetooth with LiNK: wind, temperature, pressure and density altitude.</td><td>No. The reading stays on the phone.</td></tr>
+		<tr><td>Phone barometer</td><td>The phone's own air-pressure sensor, through Core Motion.</td><td>No.</td></tr>
+		<tr><td>Online weather</td><td>Open-Meteo, for the temperature, humidity and pressure at your place.</td><td>Only a rounded location, about a kilometre, to look up the weather. Nothing else.</td></tr>
+	</table>
+	<p>The <b>Weather panel</b> gathers whichever sources you use into one reading, and the live screen's <span class="ui">DA</span> control shows the density altitude. Online weather can be turned off entirely, in which case the app asks iOS for nothing and the Kestrel or the barometer is your source.</p>
+	<div class="important"><b>Never during a match.</b> While a relay you are shooting is live, the app shows no conditions, so no one reads the wind off a phone on the line.</div>
+	<figure class="shot"><span class="cap"><b>Screenshot:</b> the Weather panel, with temperature, humidity, pressure and density altitude.</span></figure>
+</section>
+
+<section id="integrity">
+	<h2>Shot integrity</h2>
+	<p>iXring keeps its own sealed record of a relay, so a result does not rest on the access point's word alone. Each shot is written into a chain that cannot be changed after the fact without the change showing.</p>
+	<ul>
+		<li>Every shot is sealed as it lands, and any later change is recorded in the chain.</li>
+		<li><span class="ui">Check shot integrity now</span>, on the Match Director hub, re-solves each shot from its own sensor timings, compares it with where the access point placed it, and verifies the seal. All of it happens on the phone, and it changes nothing on the access point.</li>
+		<li>A relay checks itself as it ends.</li>
+		<li>The export carries the evidence, and several phones that witnessed the same relay can be compared.</li>
+	</ul>
+	<figure class="shot"><span class="cap"><b>Screenshot:</b> the Shot integrity card and a verified result.</span></figure>
+</section>
+
+<section id="settings">
+	<h2>Settings</h2>
+	<p>Settings holds your details and the app's defaults. Each is kept with new sessions.</p>
+	<table>
+		<tr><th>Setting</th><th>What it does</th></tr>
+		<tr><td>Your name</td><td>The name your shots carry in a match.</td></tr>
+		<tr><td>Match role</td><td>How you join a match: Competitor or Spectator. It sets who may read a relay's conditions.</td></tr>
+		<tr><td>Record conditions during a match</td><td>Whether the app records the weather alongside a match relay.</td></tr>
+		<tr><td>Pair fire: timer start delay</td><td>The delay before the pair-fire shot timer begins.</td></tr>
+		<tr><td>Questionable shots</td><td>The velocity, and the yaw and pitch, at which a shot is flagged. The angle flag fires when a shot is this far from the string's median.</td></tr>
+		<tr><td>Units</td><td>The units for velocity and for group size.</td></tr>
+		<tr><td>Reference grid</td><td>Squares drawn over every target, for reading a group or a hold.</td></tr>
+		<tr><td>Testing on the demo server</td><td>The simulated load (F-TR .308 200 gr, or F-Open 7 mm 180 gr), how often the demo throws a flier or a questionable shot, and whether simulated shots count in the score.</td></tr>
+		<tr><td>Log: range or match</td><td>What is kept with each new session.</td></tr>
+		<tr><td>About</td><td>The app's independence and the trademarks it names.</td></tr>
+	</table>
+	<figure class="shot"><span class="cap"><b>Screenshot:</b> the Settings screen.</span></figure>
+</section>
+
+<section id="privacy">
+	<h2>Privacy</h2>
+	<p>iXring is built to keep your shooting to yourself. It has no account, no analytics, no advertising and no tracking, and it sells nothing.</p>
+	<ul>
+		<li><b>Everything is kept on your device</b>: your sessions, matches, scores and notes.</li>
+		<li><b>Nothing goes to the app's maker or to Apple.</b> There is no server of ours for your data to reach.</li>
+		<li><b>The target and the Kestrel are your own equipment.</b> Shots come from the access point on the range Wi-Fi; the Kestrel reading comes over Bluetooth and stays on the phone.</li>
+		<li><b>The one outside call is weather.</b> When online weather is on, the app sends a location rounded to about a kilometre to Open-Meteo to look up the conditions, and nothing else. Turn online weather off and even that stops.</li>
+	</ul>
+	<p>The full policy is in the app's privacy page. Weather data is provided by Open-Meteo under CC BY 4.0.</p>
+</section>
+
+</main>
+</div>
+</body>
+</html>
