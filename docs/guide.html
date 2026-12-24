@@ -78,6 +78,10 @@
 	figure.shot::before { content: "\1F4F7"; font-size: 24px; opacity: 0.7; }
 	figure.shot .cap { color: var(--muted); }
 	figure.shot .cap b { color: var(--text); font-weight: 600; }
+	figure.shot.filled { border: none; background: var(--raised); min-height: 0; padding: 14px; gap: 10px; }
+	figure.shot.filled::before { content: none; }
+	figure.shot img { max-height: 600px; max-width: 100%; width: auto; border-radius: 14px; border: 1px solid var(--rule); display: block; }
+	figure.shot figcaption { color: var(--muted); font-size: 13px; max-width: 520px; }
 	.note, .tip, .important {
 		border-left: 3px solid var(--line); background: var(--card); border-radius: 0 10px 10px 0;
 		padding: 12px 16px; margin: 18px 0; font-size: 15px;
@@ -116,7 +120,7 @@
 <div class="wrap">
 
 <nav class="side">
-	<div class="brand"><span>i</span>X<span>ring</span></div>
+	<div class="brand">i<span>X</span>ring</div>
 	<div class="tag">User guide</div>
 	<a href="#contents">Contents</a>
 	<a href="#overview">Overview</a>
@@ -137,7 +141,7 @@
 <main>
 
 <section id="contents">
-	<h1><span style="color: var(--accent)">i</span>Xring user guide</h1>
+	<h1>i<span style="color: var(--accent)">X</span>ring user guide</h1>
 	<p class="lede">iXring turns an iPhone, iPad or Apple Watch into the scoring and match-running side of a ShotMarker electronic target. It shows your shots as they land, keeps the score, runs full matches, and reads the weather at the line, all on your own device.</p>
 
 	<div class="toc">
@@ -182,7 +186,7 @@
 		<li><b>Match Director</b>: set up a match from scratch, send it to the access point, and start and stop each relay.</li>
 	</ul>
 
-	<figure class="shot"><span class="cap"><b>Screenshot:</b> the home screen, connected, showing Join match, Start practice and Match Director.</span></figure>
+	<figure class="shot filled"><img src="img/iXring-home.png" alt="The home screen, connected, with Join match, Start practice and Match Director." loading="lazy"><figcaption>The home screen, connected, with Join match, Start practice and Match Director.</figcaption></figure>
 
 	<div class="tip"><b>Trying it without a target.</b> iXring includes a connection to ShotMarker's demo server, so you can see every part of the app work before you reach the range. The <a href="#practice">practice walkthrough</a> uses it.</div>
 </section>
@@ -196,7 +200,7 @@
 		<li>Open iXring. The home screen shows <span class="ui">Connected</span> with the access point's address, for example <code>192.168.100.1</code>.</li>
 		<li>If it does not connect, tap <span class="ui">Change</span> and type the address your access point shows.</li>
 	</ol>
-	<figure class="shot"><span class="cap"><b>Screenshot:</b> the home screen showing Connected and the access point address, with Change.</span></figure>
+	<figure class="shot filled"><img src="img/iXring-home.png" alt="The home screen showing Connected, the access point address, and Change." loading="lazy"><figcaption>The home screen showing Connected, the access point address, and Change.</figcaption></figure>
 	<div class="note"><b>The demo server.</b> To try the app away from the range, use ShotMarker's demo server at <code>172.104.26.4:4000</code>. It accepts simulated shots, so a practice with Demo mode on behaves like the real thing. On the demo server the admin password is supplied for you; a real access point still asks for it.</div>
 </section>
 
@@ -219,7 +223,7 @@
 		<li>On the demo server, turn on <b>Demo mode</b> to get a Fire button that puts one simulated shot on the target per tap.</li>
 		<li>Tap <span class="ui">Start practice</span>.</li>
 	</ol>
-	<figure class="shot"><span class="cap"><b>Screenshot:</b> the Single practice setup screen with target, discipline, distance, face, string and sighters.</span></figure>
+	<figure class="shot filled"><img src="img/iXring-practiceSetup.png" alt="The Single practice setup screen: target, discipline, distance, face, string and sighters." loading="lazy"><figcaption>The Single practice setup screen: target, discipline, distance, face, string and sighters.</figcaption></figure>
 
 	<h3>While you shoot</h3>
 	<p>The live screen shows the target with each shot as it lands, numbered in order. Above it a strip holds the score of every shot, and the running total, for example <span class="ui">196&ndash;8X</span>. Below the target, once there are enough shots, a panel shows the group size, the vertical and horizontal spread, the mean velocity and the extremes.</p>
@@ -228,7 +232,7 @@
 		<li>A shot the app is unsure about carries a small <b>?</b>, for example an odd velocity. Tap it, or <span class="ui">Details</span>, to see why.</li>
 		<li>Tap <span class="ui">DA</span> at the bottom right to show the density altitude from the weather you have set.</li>
 	</ul>
-	<figure class="shot"><span class="cap"><b>Screenshot:</b> the live screen during a practice, shot strip at the top, target with numbered shots, stats below.</span></figure>
+	<figure class="shot filled"><img src="img/iXring-practiceTarget.png" alt="The live screen during practice: the shot strip, the target with numbered shots, the stats." loading="lazy"><figcaption>The live screen during practice: the shot strip, the target with numbered shots, the stats.</figcaption></figure>
 
 	<h3>Ending the session</h3>
 	<ol class="steps">
@@ -268,7 +272,7 @@
 	<h2>Walkthrough: Match Director, start to finish</h2>
 	<p>The Match Director tools let one person set up a whole match, send it to the access point, and run each relay. You can build the plan at home, before you reach the range, and apply it when you connect.</p>
 	<p>A plan lives on your phone, not on the target or any server. Open <span class="ui">Match Director</span> from the home screen to reach the readiness hub, where you pick a plan and move to the task you came to do.</p>
-	<figure class="shot"><span class="cap"><b>Screenshot:</b> the Match Director hub, with Match plans, Access point, and the other cards.</span></figure>
+	<figure class="shot filled"><img src="img/iXring-matchDirectorHome.png" alt="The Match Director hub, with Match plans, Access point, Shot integrity and the other cards." loading="lazy"><figcaption>The Match Director hub, with Match plans, Access point, Shot integrity and the other cards.</figcaption></figure>
 
 	<h3>1. Start or choose a plan</h3>
 	<ol class="steps">
@@ -285,7 +289,7 @@
 		<li><b>Distance and target</b>: the distance and the face everyone shoots, for example NRA Long Range FC at 1000 yards.</li>
 		<li><b>Days and relays</b>: how many days, how many relays each, and each relay's sighter mode, unlimited or two convertible.</li>
 	</ul>
-	<figure class="shot"><span class="cap"><b>Screenshot:</b> the Match setup screen, Match tab, with format, distance, and days and relays.</span></figure>
+	<figure class="shot filled"><img src="img/iXring-matchSetup-02.png" alt="The Match setup screen, Match tab: format, firing, distance, target, days and relays." loading="lazy"><figcaption>The Match setup screen, Match tab: format, firing, distance, target, days and relays.</figcaption></figure>
 
 	<h3>3. Enter the competitors</h3>
 	<p>On the <b>Competitors</b> tab:</p>
@@ -294,7 +298,7 @@
 		<li><b>Entries</b>: each shooter's name and class.</li>
 		<li><b>Squadding</b>: which target and position each shooter is on. iXring can squad automatically from the line.</li>
 	</ul>
-	<figure class="shot"><span class="cap"><b>Screenshot:</b> the Competitors screen with classes, entries and squadding.</span></figure>
+	<figure class="shot filled"><img src="img/iXring-matchSetup-01.png" alt="The Match setup overview: the Match and Competitors tabs, with each section’s status." loading="lazy"><figcaption>The Match setup overview: the Match and Competitors tabs, with each section’s status.</figcaption></figure>
 
 	<h3>4. Connect and number the targets</h3>
 	<ol class="steps">
@@ -398,7 +402,7 @@
 	</table>
 	<p>The <b>Weather panel</b> gathers whichever sources you use into one reading, and the live screen's <span class="ui">DA</span> control shows the density altitude. Online weather can be turned off entirely, in which case the app asks iOS for nothing and the Kestrel or the barometer is your source.</p>
 	<div class="important"><b>Never during a match.</b> While a relay you are shooting is live, the app shows no conditions, so no one reads the wind off a phone on the line.</div>
-	<figure class="shot"><span class="cap"><b>Screenshot:</b> the Weather panel, with temperature, humidity, pressure and density altitude.</span></figure>
+	<figure class="shot filled"><img src="img/iXring-weatherSetup.png" alt="The Weather panel: Kestrel, pressure, temperature and humidity, and the density altitude." loading="lazy"><figcaption>The Weather panel: Kestrel, pressure, temperature and humidity, and the density altitude.</figcaption></figure>
 </section>
 
 <section id="integrity">
@@ -410,7 +414,7 @@
 		<li>A relay checks itself as it ends.</li>
 		<li>The export carries the evidence, and several phones that witnessed the same relay can be compared.</li>
 	</ul>
-	<figure class="shot"><span class="cap"><b>Screenshot:</b> the Shot integrity card and a verified result.</span></figure>
+	<figure class="shot filled"><img src="img/iXring-shotDiagnostics-iPad.png" alt="The Shot diagnostics page: the flags, the sealed record verified, and the sensor timings." loading="lazy"><figcaption>The Shot diagnostics page: the flags, the sealed record verified, and the sensor timings.</figcaption></figure>
 </section>
 
 <section id="settings">
