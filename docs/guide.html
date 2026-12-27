@@ -142,7 +142,7 @@
 
 <section id="contents">
 	<h1>i<span style="color: var(--accent)">X</span>ring user guide</h1>
-	<p class="lede">iXring turns an iPhone, iPad or Apple Watch into the scoring and match-running side of a ShotMarker electronic target. It shows your shots as they land, keeps the score, runs full matches, and reads the weather at the line, all on your own device.</p>
+	<p class="lede">iXring turns an iPhone, iPad or Apple Watch into the scoring and match-running side of a ShotMarker electronic target. It shows your shots as they land, keeps the score, runs full matches, and reads density altitude from a Kestrel at the line, all on your own device.</p>
 
 	<div class="toc">
 		<div class="toc-group">
@@ -160,7 +160,7 @@
 			<h3>Reference</h3>
 			<a class="row" href="#live"><b><span class="num">6</span>The live screen</b><span>The target, the shot strip, the action bar and the dock.</span></a>
 			<a class="row" href="#targets"><b><span class="num">7</span>Targets and faces</b><span>The faces the app carries, and how each one scores.</span></a>
-			<a class="row" href="#weather"><b><span class="num">8</span>Weather and density altitude</b><span>Kestrel, the phone barometer, and online weather.</span></a>
+			<a class="row" href="#weather"><b><span class="num">8</span>Weather and density altitude</b><span>Density altitude from a Kestrel over Bluetooth, and nothing else.</span></a>
 			<a class="row" href="#integrity"><b><span class="num">9</span>Shot integrity</b><span>The sealed record, and checking a relay on the phone.</span></a>
 			<a class="row" href="#settings"><b><span class="num">10</span>Settings</b><span>Every setting, from your name to the demo load.</span></a>
 			<a class="row" href="#privacy"><b><span class="num">11</span>Privacy</b><span>What stays on the device, and the one thing that leaves it.</span></a>
@@ -175,7 +175,7 @@
 	<ul>
 		<li>An iPhone or iPad. The Apple Watch app follows along once the phone is set up.</li>
 		<li>A ShotMarker acoustic target and its access point, the small box that makes the range Wi-Fi.</li>
-		<li>Optionally, a Kestrel weather meter with LiNK, read over Bluetooth, for wind and conditions at the firing point.</li>
+		<li>Optionally, a Kestrel weather meter with LiNK, read over Bluetooth, for the conditions at the firing point. It is the app's only source of density altitude.</li>
 	</ul>
 
 	<h3>The three ways to shoot</h3>
@@ -229,20 +229,21 @@
 	<p>The live screen shows the target with each shot as it lands, numbered in order. Above it a strip holds the score of every shot, and the running total, for example <span class="ui">196&ndash;8X</span>. Below the target, once there are enough shots, a panel shows the group size, the vertical and horizontal spread, the mean velocity and the extremes.</p>
 	<ul>
 		<li>With <b>two convertible sighters</b>, fire your sighters, then before the third shot decide whether to convert the second alone, convert both, or keep them as sighters. A sheet over the target offers the choice.</li>
+		<li>Where the match director has chosen <b>Two, full value converts</b>, ShotMarker converts a full-value sighter by itself. iXring shows that only after the second sighter's delay has run, so a converted first sighter never gives away a shot you have not yet been shown. <span class="ui">Undo</span> hands the choice back to you.</li>
 		<li>A shot the app is unsure about carries a small <b>?</b>, for example an odd velocity. Tap it, or <span class="ui">Details</span>, to see why.</li>
-		<li>Tap <span class="ui">DA</span> at the bottom right to show the density altitude from the weather you have set.</li>
+		<li>Tap <span class="ui">DA</span> at the bottom right to open Weather. With a Kestrel connected it shows the density altitude; without one it shows a dash.</li>
 	</ul>
 	<figure class="shot filled"><img src="img/iXring-practiceTarget.png" alt="The live screen during practice: the shot strip, the target with numbered shots, the stats." loading="lazy"><figcaption>The live screen during practice: the shot strip, the target with numbered shots, the stats.</figcaption></figure>
 
 	<h3>Ending the session</h3>
 	<ol class="steps">
 		<li>Tap the stop button at the top right.</li>
-		<li>The <b>End practice</b> sheet shows a summary: shots, strings, mean velocity, vertical spread.</li>
+		<li>The <b>End practice</b> screen shows a summary: shots, strings, mean velocity, vertical spread. It stays until you save or discard the session.</li>
 		<li>Add a <b>Name</b> and any <b>Notes</b>, your load, the wind, what you were trying.</li>
 		<li>Tap <span class="ui">Save</span> to keep it, or <span class="ui">Discard</span> to throw it away. Discard asks once more before deleting the shots.</li>
 	</ol>
 	<p>Saved sessions go to the <b>Log</b> and into the CSV export, so you can read them later or on a computer.</p>
-	<figure class="shot"><span class="cap"><b>Screenshot:</b> the End practice sheet with the summary, name, notes, Discard and Save.</span></figure>
+	<figure class="shot"><span class="cap"><b>Screenshot:</b> the End practice screen with the summary, name, notes, Discard and Save.</span></figure>
 </section>
 
 <section id="match">
@@ -251,6 +252,7 @@
 
 	<h3>Before you join</h3>
 	<p>Set your name and role once, under <a href="#settings">Settings</a>. <b>Match role</b> is how you join: <b>Competitor</b> if you are shooting the relay, <b>Spectator</b> if you are watching. The role decides who may read a relay's weather, so set it honestly; a competitor is locked out of their own relay's conditions.</p>
+	<p>At a new range, also choose it from <b>Saved ranges</b> there, or type its name, location, direction of fire and elevation. Your sessions carry these into the export, which is how you tell one range's strings from another's later. A range you enter stays in the list.</p>
 
 	<h3>Joining and shooting</h3>
 	<ol class="steps">
@@ -285,9 +287,11 @@
 	<p>On the <b>Match</b> tab:</p>
 	<ul>
 		<li><b>Name</b> the match. Saved sessions and the scoring screens carry the name.</li>
+		<li><b>Range</b> and <b>Location</b>: choose the range from <b>Saved ranges</b>, or type its name and where it is. A saved range brings its direction of fire and elevation with it. All of it is kept with every session your phone records for the match and written to the export, so strings fired at different ranges can be told apart afterwards. It stays on your phone and is not sent to the targets.</li>
 		<li><b>Format and firing</b>: string fire or pair fire, the number of record shots, and the time allowed per record shot.</li>
 		<li><b>Distance and target</b>: the distance and the face everyone shoots, for example NRA Long Range FC at 1000 yards.</li>
 		<li><b>Days and relays</b>: how many days, how many relays each, and each relay's sighter mode, unlimited or two convertible.</li>
+		<li><b>V2 Finale</b>: choosing this format fills in the Finale's three stages for you: 15 record shots after two convertible sighters, 10 after two convertible sighters, then 5 with no sighters. Add relays to a stage for each round of the bracket. Sighters are converted by the shooter's choice, never automatically.</li>
 	</ul>
 	<figure class="shot filled"><img src="img/iXring-matchSetup-02.png" alt="The Match setup screen, Match tab: format, firing, distance, target, days and relays." loading="lazy"><figcaption>The Match setup screen, Match tab: format, firing, distance, target, days and relays.</figcaption></figure>
 
@@ -341,9 +345,12 @@
 	<h2>The live screen</h2>
 	<p>The live screen is where you watch and score, in practice or a match. It is the one screen drawn at full size, so the target is as large as the device allows.</p>
 
+	<p>The line at the top names the target, the distance in blue, the face in small grey text, and then in orange the range the session is being recorded under, for example <span class="ui">5 &middot; 1000 yd &nbsp;LRFC (800&ndash;1000) &nbsp;Rattlesnake</span>. The range is shown by its short name where it has one. It is the range saved with the session and written to the export, so the line tells you before you shoot whether the session is going under the right one.</p>
 	<h3>Reading the target</h3>
 	<ul>
 		<li>Each shot appears where it struck, numbered in the order fired. Older shots fade so the latest stand out.</li>
+		<li>A shot in the black is marked with a light disc, and a shot on the white with a dark one, as a spotting disc is turned. Each is easy to find against its own background.</li>
+		<li>The markers, their numbers and the ring lines grow with the target. An iPad or an unfolded Duo shows the same picture as an iPhone, enlarged, so it can be read at arm's length.</li>
 		<li>A shot that lands off the current view is drawn as a small marker clipped to the edge.</li>
 		<li>Pinch and drag to zoom and pan the target. A long hold locks the view so it stops re-fitting; another unlocks it.</li>
 	</ul>
@@ -359,13 +366,55 @@
 		<tr><td>Select box</td><td>Draws a box to read a group within it.</td></tr>
 		<tr><td>All / lock</td><td>Locks the view onto all shots.</td></tr>
 		<tr><td>Fire <span class="pill">demo only</span></td><td>On the demo server, sends one simulated shot.</td></tr>
-		<tr><td>DA</td><td>Shows the density altitude from your weather.</td></tr>
+		<tr><td>DA</td><td>Shows the density altitude from a connected Kestrel, or a dash without one. Tap it to open Weather.</td></tr>
 	</table>
 	<p>Below the bar, a <b>dock</b> of target tiles lets you step between the targets on the access point; the one you are on is largest. On a tablet the tiles grow to fill the wider row.</p>
 	<figure class="shot"><span class="cap"><b>Screenshot:</b> the action bar and the dock of targets at the foot of the live screen.</span></figure>
 
+	<h3>Frame health</h3>
+	<p>iXring grades every target on the line from its latest ten shots: <i>Good</i>, <i>Watch</i> or <i>Poor</i>. In the row of small targets under the live target, a frame to watch is outlined in orange and a poor one in red, each with a small <b>!</b>. It is a prompt to look at that frame between relays. It does not change a score, and it does not say a shot was scored wrongly.</p>
+	<p>A frame is marked when, over its latest ten events:</p>
+	<ul>
+		<li>the same sensor missed two or more shots,</li>
+		<li>two or more events were heard by too few sensors, carried ShotMarker's quality warning, or could not be solved,</li>
+		<li>ShotMarker's own star rating or velocity error has fallen, or</li>
+		<li>one corner of the frame times the bullet 2&nbsp;% or more apart from the other three.</li>
+	</ul>
+	<p>The last of these catches a fault ShotMarker itself lets pass: one sensor reading a little early or late, or a bent sensor bar. The app says what the reading amounts to, such as <i>what its two sensors standing 11&nbsp;mm further apart would give</i>.</p>
+	<p>To see why a frame is marked, open <span class="ui">Target</span>, then <span class="ui">Frame health</span>, or tap <span class="ui">Frame health for this target</span> on a shot's diagnostics page. The screen shows the reasons, ShotMarker's confidence in each shot of the string, the four corners against one another, and this frame beside the rest of the line. Where every target has worsened together, the cause is the conditions and not the frame.</p>
+	<p>Ten clean shots after a repair return a frame to <i>Good</i>.</p>
 	<h3>Questionable shots and diagnostics</h3>
-	<p>iXring checks each shot against the rest of the string, its velocity and its angle, and flags one that stands apart. Tapping a flag, or <span class="ui">Details</span>, opens a diagnostics page that shows the sensor measurements behind the shot, so you can judge it yourself.</p>
+	<p>iXring checks each shot against the rest of the string, its velocity and its angle, and flags one that stands apart. A flag says what was measured. The app then weighs those measurements as evidence and names the likeliest cause, with how much that rests on. It suggests no ruling.</p>
+	<p>Tapping a flagged shot opens a short sheet with the reasons and, beneath them, three statements with the weight of the evidence for each:</p>
+	<ul>
+		<li><b>The shot came from another firing point.</b></li>
+		<li><b>The target measured the shot poorly.</b></li>
+		<li><b>The record was changed after the shot.</b></li>
+	</ul>
+	<p>Each reads <i>Strong evidence</i>, <i>Some evidence</i>, <i>Slight evidence</i> or <i>No evidence</i>. Under them one sentence gives the likeliest cause, such as <i>a shot from another firing point, a crossfire. Strong evidence, from 2 measurements.</i> Where two causes fit about equally, it says so and picks neither. <span class="ui">Evidence</span> opens the diagnostics page, which lists every finding behind those weights.</p>
+	<h3>Reading the evidence</h3>
+	<p>Each finding is one measurement, marked <i>For</i> or <i>Against</i> the statement it sits under, and <i>Strong</i>, <i>Moderate</i> or <i>Slight</i>. It has three lines:</p>
+	<ol>
+		<li>What was measured, such as <i>60 fps slower than this shooter's other shots</i>.</li>
+		<li>Why it is worth that much, such as <i>30 times the usual variation in this string</i>.</li>
+		<li>What it means, including what else would look the same and what it cannot show.</li>
+	</ol>
+	<p>Findings against are shown as well as findings for. A shot that all eight sensors heard, at this shooter's usual speed and angle, is evidence too.</p>
+	<p>The target's own frame health is one of the findings. A frame graded <i>Poor</i> is strong evidence that a shot on it may have been measured poorly, and a frame graded <i>Good</i> is evidence the other way.</p>
+	<p><b>Against the shots around it</b> sets the shot beside the same shooter's three shots before and three after in the string: speed, angle and how many sensors heard each, with a sentence that says the difference.</p>
+	<p>Where a shot came through at an angle, the finding gives how far to one side that angle starts at the firing line, such as <i>about 7.0 yd to the left</i>. The app does not know how far apart your firing points are, so compare the figure with your range.</p>
+	<p>The evidence weighs what the target measured and nothing else. The range, the conditions and the competitors are for the official to weigh, and the ruling is the official's.</p>
+	<h3>Recording a ruling</h3>
+	<p>An official who has ruled on a shot can record it on the shot's diagnostics page:</p>
+	<ol>
+		<li>Tap <span class="ui">Record a ruling</span>.</li>
+		<li>Choose what was ruled: <i>Shot stands</i>, <i>Shot disregarded</i>, <i>Refire granted</i>, <i>Referred to the match director</i> or <i>Referred to the Jury or Referee</i>.</li>
+		<li>Enter the official's name, and a note in the official's own words if one is wanted.</li>
+		<li>Type the access point's admin password. It is asked for every ruling.</li>
+		<li>Tap <span class="ui">Record ruling</span>.</li>
+	</ol>
+	<p>The ruling is sealed in the phone's record with the time, the shot it concerns and the weight of the evidence that was on the screen. It cannot be edited afterwards; a later ruling is added beside it. It appears in the export, in the <i>SM Rulings</i> table and in two columns at the end of <i>SM Shots</i>.</p>
+	<p>Recording a ruling changes no score and sends nothing to the access point. Any change to the score is still made on the ShotMarker itself. A ruling stays on the phone it was entered on, so use the phone whose export will be kept as the match record.</p>
 </section>
 
 <section id="targets">
@@ -393,16 +442,30 @@
 
 <section id="weather">
 	<h2>Weather and density altitude</h2>
-	<p>iXring can show the temperature, humidity, pressure and density altitude at the firing point, and record them with each shot in practice. There are three sources, and you choose how much the app reaches out.</p>
+	<p>Density altitude in iXring comes from a Kestrel weather meter connected over Bluetooth, and from nothing else. The app asks no weather service, uses no location, reads no sensor of the phone and takes no typed figures. With no Kestrel connected it shows no density altitude and logs none.</p>
+
+	<h3>Connecting a Kestrel</h3>
+	<ol class="steps">
+		<li>Turn the Kestrel on and make sure its Bluetooth (LiNK) is on.</li>
+		<li>In iXring, tap <span class="ui">DA</span> under the target, or open the centre menu and choose <span class="ui">Weather</span>.</li>
+		<li>Tap <span class="ui">Connect</span>. The first time, iOS asks to let iXring use Bluetooth; allow it.</li>
+		<li>If more than one meter is nearby, pick yours from the list. The status reads <span class="ui">Connected, saving each reading</span>.</li>
+	</ol>
+	<p>The screen then shows what the meter is sending: temperature, station pressure, humidity and wind. The large figure is the density altitude iXring works out from the first three. The Kestrel's own density altitude is shown beside it and logged with it, so the two can be compared.</p>
+
+	<h3>What is saved</h3>
 	<table>
-		<tr><th>Source</th><th>How it reads</th><th>Leaves the device?</th></tr>
-		<tr><td>Kestrel meter</td><td>Over Bluetooth with LiNK: wind, temperature, pressure and density altitude.</td><td>No. The reading stays on the phone.</td></tr>
-		<tr><td>Phone barometer</td><td>The phone's own air-pressure sensor, through Core Motion.</td><td>No.</td></tr>
-		<tr><td>Online weather</td><td>Open-Meteo, for the temperature, humidity and pressure at your place.</td><td>Only a rounded location, about a kilometre, to look up the weather. Nothing else.</td></tr>
+		<tr><th>When</th><th>What happens</th></tr>
+		<tr><td>In practice, Kestrel connected</td><td>A reading is saved a few times a minute. Each string is logged with the latest reading before its first shot, and the CSV export gives each shot the latest one before it, with its age.</td></tr>
+		<tr><td>In practice, no Kestrel</td><td>No density altitude is shown or logged. A reading from an earlier day is never carried over.</td></tr>
+		<tr><td>In a match</td><td>If <span class="ui">Record conditions during a match</span> is on in Settings, the readings are recorded. A competitor cannot see them during their own relay.</td></tr>
 	</table>
-	<p>The <b>Weather panel</b> gathers whichever sources you use into one reading, and the live screen's <span class="ui">DA</span> control shows the density altitude. Online weather can be turned off entirely, in which case the app asks iOS for nothing and the Kestrel or the barometer is your source.</p>
+
+	<h3>Meters and Privacy Mode</h3>
+	<p>A Kestrel left <b>Open</b> connects directly. A Kestrel set to <b>Private</b> or <b>Shared</b> answers only an app that proves it holds the key Nielsen-Kellerman issues to its partners. iXring holds that key in the app's native code and does the proof there, so the status reads <span class="ui">Authenticating…</span> for a moment and then connects. If it reports a Privacy Mode error, set the meter's LiNK privacy to Open and connect again.</p>
+	<div class="note"><b>A meter with no humidity sensor.</b> Density altitude needs temperature and station pressure from the meter. Where the meter sends no humidity, the day's last Kestrel humidity is used, or 50% is assumed and marked so in the log. A meter that sends no station pressure gives no density altitude.</div>
 	<div class="important"><b>Never during a match.</b> While a relay you are shooting is live, the app shows no conditions, so no one reads the wind off a phone on the line.</div>
-	<figure class="shot filled"><img src="img/iXring-weatherSetup.png" alt="The Weather panel: Kestrel, pressure, temperature and humidity, and the density altitude." loading="lazy"><figcaption>The Weather panel: Kestrel, pressure, temperature and humidity, and the density altitude.</figcaption></figure>
+	<figure class="shot"><span class="cap"><b>Screenshot:</b> the Weather screen with a Kestrel connected, showing the density altitude and the meter's readings.</span></figure>
 </section>
 
 <section id="integrity">
@@ -410,6 +473,7 @@
 	<p>iXring keeps its own sealed record of a relay, so a result does not rest on the access point's word alone. Each shot is written into a chain that cannot be changed after the fact without the change showing.</p>
 	<ul>
 		<li>Every shot is sealed as it lands, and any later change is recorded in the chain.</li>
+		<li>A change made by someone else flags the shot. A conversion you made yourself does not, and neither does ShotMarker's own conversion of a full-value sighter, which the record marks as the access point's rule.</li>
 		<li><span class="ui">Check shot integrity now</span>, on the Match Director hub, re-solves each shot from its own sensor timings, compares it with where the access point placed it, and verifies the seal. All of it happens on the phone, and it changes nothing on the access point.</li>
 		<li>A relay checks itself as it ends.</li>
 		<li>The export carries the evidence, and several phones that witnessed the same relay can be compared.</li>
@@ -424,13 +488,18 @@
 		<tr><th>Setting</th><th>What it does</th></tr>
 		<tr><td>Your name</td><td>The name your shots carry in a match.</td></tr>
 		<tr><td>Match role</td><td>How you join a match: Competitor or Spectator. It sets who may read a relay's conditions.</td></tr>
-		<tr><td>Record conditions during a match</td><td>Whether the app records the weather alongside a match relay.</td></tr>
+		<tr><td>Record conditions during a match</td><td>Whether a connected Kestrel's readings are recorded alongside a match relay.</td></tr>
 		<tr><td>Pair fire: timer start delay</td><td>The delay before the pair-fire shot timer begins.</td></tr>
 		<tr><td>Questionable shots</td><td>The velocity, and the yaw and pitch, at which a shot is flagged. The angle flag fires when a shot is this far from the string's median.</td></tr>
 		<tr><td>Units</td><td>The units for velocity and for group size.</td></tr>
 		<tr><td>Reference grid</td><td>Squares drawn over every target, for reading a group or a hold.</td></tr>
 		<tr><td>Testing on the demo server</td><td>The simulated load (F-TR .308 200 gr, or F-Open 7 mm 180 gr), how often the demo throws a flier or a questionable shot, and whether simulated shots count in the score.</td></tr>
-		<tr><td>Log: range or match</td><td>What is kept with each new session.</td></tr>
+		<tr><td>Log: saved ranges</td><td>The ranges you have shot at, and a few supplied to start from. Choosing one fills in the five lines below it. To add one of your own, tap <span class="ui">Add a range</span> under the fields, type its name, then fill in the lines below it. It is saved as you go, so each range is typed once. <b>Forget</b> removes one of yours.</td></tr>
+		<tr><td>Log: range or match</td><td>The range's name, kept with each new session and written to the export as <b>place</b>.</td></tr>
+		<tr><td>Log: short name</td><td>A name of up to 16 characters for the top line of the live screen, such as <i>Raton</i>, where the full name would not fit. The supplied ranges have one each. Leave it empty to show the full name. The export always carries the full name.</td></tr>
+		<tr><td>Log: location</td><td>Where that range is, in your own words, such as an address or a town and state. Written to the export as <b>location</b>. The app does not read your position; it stores what you type.</td></tr>
+		<tr><td>Log: direction of fire</td><td>The direction from the firing line to the targets, in degrees from true north: 0 is north, 90 is east. A compass reads magnetic north, so add your local declination to a compass reading. Written to the export.</td></tr>
+		<tr><td>Log: elevation</td><td>The range's height above sea level, in feet. Written to the export.</td></tr>
 		<tr><td>About</td><td>The app's independence and the trademarks it names.</td></tr>
 	</table>
 	<figure class="shot"><span class="cap"><b>Screenshot:</b> the Settings screen.</span></figure>
@@ -443,9 +512,10 @@
 		<li><b>Everything is kept on your device</b>: your sessions, matches, scores and notes.</li>
 		<li><b>Nothing goes to the app's maker or to Apple.</b> There is no server of ours for your data to reach.</li>
 		<li><b>The target and the Kestrel are your own equipment.</b> Shots come from the access point on the range Wi-Fi; the Kestrel reading comes over Bluetooth and stays on the phone.</li>
-		<li><b>The one outside call is weather.</b> When online weather is on, the app sends a location rounded to about a kilometre to Open-Meteo to look up the conditions, and nothing else. Turn online weather off and even that stops.</li>
+		<li><b>The app calls no outside service.</b> It uses no location and no weather service. The only things it talks to are your access point and your Kestrel.</li>
+		<li><b>Two permissions, both for your own equipment.</b> Local network, to reach the access point, and Bluetooth, to reach the Kestrel.</li>
 	</ul>
-	<p>The full policy is in the app's privacy page. Weather data is provided by Open-Meteo under CC BY 4.0.</p>
+	<p>The full policy is in the app's privacy page.</p>
 </section>
 
 </main>
