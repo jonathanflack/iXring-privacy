@@ -7,14 +7,12 @@
   <style>
     :root {
       --bg: #ffffff;
-      --surface: #f6f8fa;
+      --surface: #f8f9fa;
       --text: #1f2328;
       --muted: #59636e;
       --border: #d0d7de;
       --accent: #0969da;
-      --badge-bg: #ddf4ff;
-      --badge-text: #0969da;
-      --max-width: 820px;
+      --max-width: 780px;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -25,8 +23,6 @@
         --muted: #8b949e;
         --border: #30363d;
         --accent: #58a6ff;
-        --badge-bg: #12263a;
-        --badge-text: #58a6ff;
       }
     }
 
@@ -57,7 +53,7 @@
 
     h1 {
       margin: 0 0 0.5rem;
-      font-size: 2.1rem;
+      font-size: 2rem;
       line-height: 1.25;
       letter-spacing: -0.02em;
     }
@@ -69,16 +65,16 @@
     }
 
     h2 {
-      margin: 2.75rem 0 1rem;
+      margin: 2.5rem 0 1rem;
       padding-bottom: 0.4rem;
       border-bottom: 1px solid var(--border);
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       line-height: 1.3;
     }
 
     h3 {
-      margin: 1.85rem 0 0.6rem;
-      font-size: 1.15rem;
+      margin: 1.75rem 0 0.5rem;
+      font-size: 1.1rem;
       line-height: 1.4;
       color: var(--text);
     }
@@ -87,114 +83,21 @@
       margin: 0 0 1rem;
     }
 
-    ul, ol {
-      margin: 0 0 1.25rem;
-      padding-left: 1.5rem;
+    .intro {
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
     }
-
-    li {
-      margin-bottom: 0.45rem;
-    }
-
-    nav.toc {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 1rem 1.25rem;
-      margin: 1.75rem 0 2rem;
-    }
-
-    nav.toc h2 {
-      margin: 0 0 0.6rem;
-      padding: 0;
-      border: none;
-      font-size: 1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-
-    nav.toc ul {
-      margin: 0;
-      padding-left: 1.2rem;
-    }
-
-    nav.toc a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    nav.toc a:hover {
-      text-decoration: underline;
-    }
-
-    .status-list {
-      list-style: none;
-      padding-left: 0;
-    }
-
-    .status-list li {
-      display: flex;
-      align-items: baseline;
-      gap: 0.6rem;
-    }
-
-    .dot {
-      display: inline-block;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      transform: translateY(1px);
-    }
-
-    .dot-grey { background: #8b949e; }
-    .dot-amber { background: #d29922; }
-    .dot-red { background: #cf222e; }
 
     .note {
       background: var(--surface);
       border-left: 4px solid var(--accent);
       padding: 1rem 1.25rem;
-      margin: 2rem 0;
+      margin: 1.75rem 0;
       border-radius: 0 6px 6px 0;
-    }
-
-    .note h2 {
-      margin: 0 0 0.5rem;
-      padding: 0;
-      border: none;
-      font-size: 1.2rem;
     }
 
     .note p:last-child {
       margin-bottom: 0;
-    }
-
-    .step-label {
-      display: inline-block;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      font-weight: 600;
-      font-size: 0.8rem;
-      padding: 0.1rem 0.45rem;
-      border-radius: 4px;
-      margin-right: 0.4rem;
-      vertical-align: middle;
-    }
-
-    dl.glossary {
-      margin: 0 0 1.5rem;
-    }
-
-    dl.glossary dt {
-      font-weight: 600;
-      margin-top: 0.75rem;
-    }
-
-    dl.glossary dd {
-      margin: 0.2rem 0 0 1rem;
-      color: var(--muted);
     }
 
     footer {
@@ -204,186 +107,141 @@
       color: var(--muted);
       font-size: 0.9rem;
     }
-
-    @media (max-width: 600px) {
-      body {
-        padding: 1.5rem 1rem 3rem;
-      }
-      h1 {
-        font-size: 1.7rem;
-      }
-    }
   </style>
 </head>
 <body>
   <main>
     <header>
       <h1>iXring User Guide</h1>
-      <p class="subtitle">A step-by-step guide for first-time users of the iOS client for ShotMarker electronic targets</p>
+      <p class="subtitle">A native iOS client for the ShotMarker electronic target system</p>
     </header>
 
-    <p>
-      <strong>iXring</strong> is a native iPhone application that works alongside the <strong>ShotMarker</strong> electronic target system. On its own, ShotMarker does one task exceptionally well: its target frame detects the bullet, the ShotMarker access point calculates the impact location, and the score is accurate. ShotMarker’s built-in web page offers a live view of those scores, an event mode, and a scoresheet.
-    </p>
-    <p>
-      What ShotMarker does not provide on its own is a way to organize and run a match day, or a verifiable record to stand behind a score if someone questions it. iXring adds both capabilities on top of ShotMarker’s measurements—whether you are directing the firing line, lying behind the rifle, or watching from behind the line.
+    <p class="intro">
+      ShotMarker performs one task exceptionally well: its target frame detects the bullet, the access point calculates the impact coordinates, and the resulting score is accurate. Its built-in web interface provides a live view of scores, an event mode, and a scoresheet. What it does not provide is a structured way to manage a match day, or a verifiable record to stand behind a score when a decision is questioned. iXring builds both capabilities on top of ShotMarker’s measurements, serving both the official directing the firing line and the competitor behind the rifle.
     </p>
 
-    <nav class="toc" aria-label="Contents">
-      <h2>Contents</h2>
-      <ul>
-        <li><a href="#key-terms">1. Key terms you will encounter</a></li>
-        <li><a href="#match-director">2. For the Match Director (step by step)</a></li>
-        <li><a href="#competitor">3. For the Competitor (step by step)</a></li>
-        <li><a href="#spectators">4. For Spectators</a></li>
-        <li><a href="#what-stays-shotmarker">5. What remains ShotMarker’s</a></li>
-      </ul>
-    </nav>
+    <h2>For the Match Director</h2>
 
-    <section id="key-terms">
-      <h2>1. Key Terms You Will Encounter</h2>
-      <p>If you are new to ShotMarker or competitive rifle shooting, these brief definitions explain the terms used throughout this guide:</p>
-      <dl class="glossary">
-        <dt>Access point (AP)</dt>
-        <dd>The ShotMarker Wi-Fi hub on the range that receives data from the target frames, computes shot positions, and serves scores to connected phones.</dd>
-        <dt>Target frame / hub</dt>
-        <dd>The sensor frame mounted around the target face that detects each bullet’s acoustic signature and transmits timing data to the access point.</dd>
-        <dt>Relay</dt>
-        <dd>A scheduled group of competitors who shoot together at the same time on a given match stage.</dd>
-        <dt>Squadding</dt>
-        <dd>The process of assigning each competitor to a specific relay and target number.</dd>
-        <dt>Sighter and record shot</dt>
-        <dd>A <em>sighter</em> is a practice/warm-up shot fired at the start of a string; a <em>record shot</em> counts toward the official match score. <em>Convertible sighters</em> may be converted into record shots at the shooter’s choice.</dd>
-        <dt>String</dt>
-        <dd>The full sequence of shots fired by a competitor during a single stage or match.</dd>
-        <dt>Pair fire</dt>
-        <dd>A firing format in which two competitors share one target and alternate shots, each under a 45-second shot timer.</dd>
-        <dt>Aggregate</dt>
-        <dd>A combined ranking total calculated across multiple matches in a tournament.</dd>
-      </dl>
-    </section>
+    <h3>Building the event before reaching the range</h3>
+    <p>
+      From <strong>Home</strong>, open <strong>Match Director</strong> to plan an entire event on an iPhone at home, with no access point in range. In <strong>Event and matches</strong>, selecting the governing body—NRA, ICFRA, DCRA, NRA (UK), NRAA, or SABU—automatically populates the target faces for each distance, stage times, sighter allowances, classes, classifications, and tie-breaking rules. Every value remains editable.
+    </p>
+    <p>
+      A single match requires nothing more than a name. A tournament requires a match programme and an entry list; both may be entered manually or imported from a spreadsheet, enabling a single file to squad an entire event.
+    </p>
+    <p>
+      In <strong>Competitors</strong>, squadding is automatic and follows NRA rule 11.6.7(a), keeping each classification and rifle type together on the same relay. It never places classes shooting different target faces on the same target, and it assigns competitors only to targets marked as in use by the director. Subsequent matches may be squadded according to results recorded so far, mirroring ShotMarker’s seeded squadding and rule 11.6.7(c).
+    </p>
+    <p>
+      Team matches calculate their own time limits from the governing rules: at 1,000 yards, four members at 30 minutes each plus three changeover periods yields 2 hours and 9 minutes. Ranges are saved with their direction of fire and elevation, and those details accompany every session into <strong>Export</strong>.
+    </p>
 
-    <section id="match-director">
-      <h2>2. For the Match Director</h2>
-      <p>Follow these stages to plan an event before arriving at the range, run the firing line smoothly, handle rulings, and produce verifiable results.</p>
+    <h3>Arriving at the range</h3>
+    <p>
+      The <strong>Event</strong> screen presents a checklist showing the completion status of each component, down to whether the targets are connected and numbered. ‘What will be sent’ lists every change required on the access point before the director commits to it. Tapping ‘Send and start’ writes the matches, classes, competitors, squadding, and aggregates to the access point, enables event mode, and starts the first relay.
+    </p>
 
-      <h3><span class="step-label">Step 1</span> Build the event before you reach the range</h3>
-      <p>You can prepare everything on your iPhone at home, with no ShotMarker access point nearby:</p>
-      <ol>
-        <li><strong>Choose a governing body.</strong> Select NRA, ICFRA, DCRA, NRA (UK), NRAA, or SABU. iXring automatically fills in the standard target faces for each distance, stage times, sighter allowances, classes, classifications, and tie-breaking rules. Every value remains editable.</li>
-        <li><strong>Create a single match or a tournament.</strong> A single match needs only a name. A tournament takes a match programme and an entry list. You can type both in directly or import them from a spreadsheet, allowing one file to squad the entire event.</li>
-        <li><strong>Let iXring handle squadding.</strong> Automatic squadding follows NRA rule 11.6.7(a), keeping each classification and rifle type together on the same relay. It never puts classes that shoot different target faces on the same target, and it assigns competitors only to targets you mark as in use. Later matches can be squadded by results recorded so far, matching ShotMarker’s seeded squadding and rule 11.6.7(c).</li>
-        <li><strong>Check team times and range details.</strong> Team matches automatically calculate their time limits from the rules (for example, at 1,000 yards, four members at 30 minutes each plus three changeover periods equals 2 hours and 9 minutes). Save your range’s direction of fire and elevation; both are carried into every session and export.</li>
-      </ol>
+    <h3>Running the match from one screen</h3>
+    <p>
+      <strong>Run the match</strong> features a single primary button that always displays the next command in sequence: start the relay, preparation, commence fire, cease fire, or resume. The director’s clock drives the timer on every competitor’s phone, ensuring the entire firing line sees the same preparation period and remaining time.
+    </p>
+    <p>
+      Below the clock sits the firing line itself. Each target displays its competitor and record shots against the string total, turning grey when its shooters have finished, amber when its frame requires attention, and red when readings degrade or the hub stops responding. The director can see status summaries such as ‘4 of 6 finished’ without walking the line. Alongside the line is a searchable list of competitors showing their relay and target, a late-entry form, and a control for marking absences. The access point’s battery level and storage, together with each target’s battery and signal strength, appear on the same screen (and on <strong>Access point</strong>), and the screen stays awake while open.
+    </p>
+    <p>
+      When a relay concludes, the next unfired relay is offered and completed relays are marked accordingly. Once the final relay finishes, ‘End the match day’ closes the event. Reopening a closed event requires a stated reason, which is recorded in the officials’ log alongside the timestamp and the official’s name.
+    </p>
 
-      <h3><span class="step-label">Step 2</span> Arrive at the range and push the event to ShotMarker</h3>
-      <p>When you connect to the ShotMarker access point at the range, open the event page:</p>
-      <ol>
-        <li><strong>Review the readiness checklist.</strong> Each line shows how far setup has progressed, down to whether every target is connected and numbered.</li>
-        <li><strong>Inspect ‘What will be sent’.</strong> Before any change is written, iXring lists every update the access point requires so you can verify it first.</li>
-        <li><strong>Tap ‘Send and start’.</strong> In one tap, iXring writes the matches, classes, competitors, squadding, and aggregates to the access point, enables event mode, and starts the first relay.</li>
-      </ol>
+    <h3>Authority and access control</h3>
+    <p>
+      On ShotMarker’s own web interface, anyone with the administrator password may alter anything. iXring assigns authority to named individuals. The director’s phone generates a cryptographic key when it first transmits the event, and co-directors join using a twelve-character code. If the director’s phone is lost, another device can assume control of the match, and every phone at the event is notified of the exact time of transfer. Competitors hold a claim on their assigned position so a second device cannot accidentally overwrite it, while the director can release a claim for a shooter who changes phones.
+    </p>
 
-      <h3><span class="step-label">Step 3</span> Run the match from one screen</h3>
-      <p>The <strong>Run the match</strong> screen stays awake while open and brings every line-management control into one view:</p>
-      <ul>
-        <li><strong>Primary command button:</strong> A single main button always displays the next command in sequence: <em>Start the relay</em>, <em>Preparation</em>, <em>Commence fire</em>, <em>Cease fire</em>, or <em>Resume</em>.</li>
-        <li><strong>Synchronized line clock:</strong> Your clock drives the timer on every competitor’s phone, ensuring the entire firing line sees the exact same preparation period and remaining time.</li>
-        <li><strong>Live target status indicators:</strong> Below the clock, each target displays its competitor and record shots against the string total, with colour-coded health:
-          <ul class="status-list">
-            <li><span class="dot dot-grey" aria-hidden="true"></span><strong>Grey:</strong> The shooters on that target have finished.</li>
-            <li><span class="dot dot-amber" aria-hidden="true"></span><strong>Amber:</strong> The target frame needs watching.</li>
-            <li><span class="dot dot-red" aria-hidden="true"></span><strong>Red:</strong> Readings have degraded or the target hub has stopped responding.</li>
-          </ul>
-          A summary such as ‘4 of 6 finished’ lets you monitor progress without walking the line.
-        </li>
-        <li><strong>Competitor management and hardware health:</strong> Beside the line view is a searchable list of every competitor (showing their relay and target), a late-entry form, and a control to mark someone absent. The access point’s battery level and storage, along with each target’s battery and signal strength, sit on the same screen.</li>
-        <li><strong>Ending and reopening the day:</strong> When a relay ends, iXring offers the next unfired relay and marks completed relays. After the last relay finishes, tap <strong>End the match day</strong> to close the event. Reopening a closed event requires a written reason, which is saved in the officials’ log with the timestamp and the official’s name.</li>
-      </ul>
+    <h3>Handling rulings</h3>
+    <p>
+      A competitor who believes a shot is not theirs—or that a shot has gone unrecorded—may submit a request using the <strong>Ask</strong> sheet over <strong>Live</strong>. The alert reaches every official’s phone as a two-tone chime and haptic tap, regardless of which screen is open, and repeats every minute until answered. It identifies the target, the shot, and the nature of the request. Opening the shot in <strong>Shot diagnostics</strong> displays the supporting evidence already assembled, with the requested adjustment preselected.
+    </p>
+    <p>
+      An official may strike or restore a shot, reclassify it as a sighter or a record shot, or insert a miss; alternatively, the request may be refused with a stated reason. Every ruling records the official’s name and rationale, is sealed into the permanent record, and appears on the competitor’s screen.
+    </p>
 
-      <h3>Manage officials and phone ownership</h3>
-      <p>On ShotMarker’s built-in web page, anyone who knows the administrator password can change anything. iXring assigns authority to specific people:</p>
-      <ul>
-        <li><strong>Director key:</strong> Your phone generates a cryptographic key the moment it first sends the event.</li>
-        <li><strong>Co-directors:</strong> Additional officials join using a twelve-character code.</li>
-        <li><strong>Lost-phone recovery:</strong> If the director’s phone is lost, another phone can take over the match. Every phone at the event is notified of the exact time the transfer occurred.</li>
-        <li><strong>Competitor position claims:</strong> Each competitor’s phone holds a claim on their assigned position so a second phone cannot accidentally take it over. If a shooter switches phones, the director can release the claim.</li>
-      </ul>
+    <h3>Identifying questionable shots in real time</h3>
+    <p>
+      Because every phone observes every target on the relay, iXring evaluates each shot against the firing line rather than in isolation. Shooters in the same class fire similar bullets through the same air within seconds of one another: a wind gust shifts all of their velocities together, whereas a crossfire shifts only one. iXring separates each measurement into the shooter’s baseline level, the shared conditions experienced by the class at that moment, and the residual variance—flagging only the unexplained residual.
+    </p>
+    <p>
+      The system also flags shots detected simultaneously on an adjacent target, shots fired within the 7-second delay, out-of-turn shots in pair fire, and—when a class is too small for group comparison—a velocity or angle inconsistent with the shooter’s own string. In <strong>Shot diagnostics</strong>, each flagged shot presents the evidence for and against, the frame’s health, the shots immediately preceding and following it, and a concise summary naming the likeliest cause.
+    </p>
 
-      <h3>Respond to ruling requests</h3>
-      <p>When a competitor questions a shot or believes one is missing, they submit a request directly from their target screen:</p>
-      <ol>
-        <li><strong>Receive the alert:</strong> Every official’s phone sounds a two-tone chime and haptic tap regardless of which screen is open. The alert repeats every minute until someone answers, showing the target, the shot, and what is requested.</li>
-        <li><strong>Review the evidence:</strong> Opening the alert shows the supporting evidence already assembled, with the requested change preselected.</li>
-        <li><strong>Issue the ruling:</strong> You may strike or restore a shot, change it between a sighter and a record shot, insert a miss, or refuse the request with a reason. Every ruling carries your name and reason, is sealed into the record, and appears immediately on the competitor’s screen.</li>
-      </ol>
+    <h3>Monitoring target frames</h3>
+    <p>
+      On <strong>Frame health</strong>, each frame is graded across its most recent ten shots. The grading identifies a sensor that repeatedly misses, a declining quality rating, and any corner timing a bullet 2 per cent apart from the other three—an anomaly typically caused by a slightly early sensor or a bent frame bar that ShotMarker otherwise accepts. This alerts the director to inspect the affected frame between relays, before it compromises a score. <strong>Sensor monitor</strong> and <strong>Calibrate</strong> are accessible on the same device.
+    </p>
 
-      <h3>Understand questionable-shot alerts</h3>
-      <p>Because every phone sees every target on the relay, iXring evaluates each shot against the whole firing line rather than in isolation. Shooters in the same class fire similar bullets through the same air within seconds of one another: a gust of wind shifts all of their velocities together, whereas a crossfire shifts only one. iXring separates each measurement into the shooter’s baseline level, the shared conditions experienced by the class at that moment, and the leftover residual—flagging only the unexplained residual.</p>
-      <p>It also flags:</p>
-      <ul>
-        <li>A shot detected on an adjacent target at the same instant.</li>
-        <li>A shot fired inside the 7-second delay period.</li>
-        <li>A shot fired out of turn in pair fire.</li>
-        <li>Where a class is too small for group comparison, a velocity or angle out of line with the shooter’s own string.</li>
-      </ul>
-      <p>Each flagged shot displays the evidence weighed for and against, the frame’s health, the shots fired immediately before and after it, and a single sentence naming the likeliest cause.</p>
+    <h3>A verifiable, tamper-evident record</h3>
+    <p>
+      As each shot arrives, every phone seals it into a chain of cryptographic hashes and signs the chain with a key that never leaves the device. Months later, the director can demonstrate that no score was altered retroactively—or identify precisely who altered it, when, and why. Any file from <strong>Export</strong> can be verified using standard SHA-256 tools, by re-importing it into iXring on another phone, or by comparing exports from multiple phones: matching seals confirm that those devices recorded identical values independently. When a target is cleared, its string receives a short anchor code that fixes the record at that moment.
+    </p>
 
-      <h3>Monitor target frame health</h3>
-      <p>iXring grades every frame over its most recent ten shots. The grade flags a sensor that repeatedly misses, a falling quality rating, and any corner timing a bullet 2 per cent apart from the other three (often indicating a slightly early sensor or a bent frame bar that ShotMarker itself allows through). This tells you which frame to inspect between relays before it affects a score. Sensor monitor and calibration tools are available on the same phone.</p>
+    <h3>Results and archives</h3>
+    <p>
+      As soon as a relay concludes, <strong>Results</strong> ranks every class for each match and aggregate, alongside team standings. Ties are resolved according to the governing body’s own rule—such as NRA 15.4 or ICFRA F20.6—with an explicit explanation for each decision (for example, ‘tie decided on fewest 8s at 1,000 yd’). Every phone at the event retains the results and every relay’s record even after the access point is cleared. A single file from <strong>Export</strong> provides an individual competitor with every shot fired during the event, including rankings, tie resolutions, integrity flags, rulings, and recorded conditions. On <strong>Access point</strong>, clean-up utilities report exactly how many items will be removed before any deletion proceeds.
+    </p>
 
-      <h3>Verify the tamper-evident record</h3>
-      <p>As each shot arrives, every phone seals it into a chain of cryptographic hashes and signs the chain with a key that never leaves that device. Months later, you can prove that no score changed after the fact—or identify precisely who changed it, when, and why.</p>
-      <p>An export can be verified in three ways: with any standard SHA-256 tool, by importing it into iXring on another phone, or by comparing exports from several phones (matching seals confirm that those phones recorded identical values independently). Whenever a target is cleared, its string receives a short anchor code that fixes the record at that moment.</p>
+    <h2>For the Competitor</h2>
 
-      <h3>Publish results and keep clean archives</h3>
-      <p>When a relay ends, <strong>Results</strong> ranks every class for every match and aggregate, including team standings. Ties are broken according to the governing body’s rule (such as NRA 15.4 or ICFRA F20.6), and each tie states what decided it—for example, ‘tie decided on fewest 8s at 1,000 yd’. Every phone at the event retains the results and every relay’s record even after the access point is cleared.</p>
-      <p>A single export gives any competitor every shot they fired at the event, along with places, ties, integrity flags, rulings, and conditions. Before deleting old data, clean-up tools show an exact count of what will be removed.</p>
-    </section>
+    <h3>Automatic squad matching</h3>
+    <p>
+      Using <strong>Who are you?</strong> (in a running match) or <strong>Find yourself</strong> (in the event’s entry list), entering your name once matches it against the squad list; near misses, such as an omitted letter, are suggested under ‘Is this you?’. When your relay begins, iXring takes you straight from <strong>Home</strong> to your target and position on <strong>Live</strong>. Between relays, it displays the firing line.
+    </p>
 
-    <section id="competitor">
-      <h2>3. For the Competitor</h2>
-      <p>You do not need any technical setup before walking to the firing point. Follow these steps to view your target, track time, and review your strings.</p>
+    <h3>The Live screen</h3>
+    <p>
+      On <strong>Live</strong>, the target never changes scale—not when preparation transitions to commence fire, not when sighters are converted, and not when viewing a neighbour’s target. Keeping the display size constant helps shooters read a group accurately mid-string.
+    </p>
+    <p>
+      The 7-second delay appears as a countdown, and any second shot fired inside it is reported in accordance with the rules. Convertible sighters are decided from a sheet that leaves the target unobstructed. Your stage clock can run independently or synchronize with the director’s clock when the line is under central control. In pair fire, it automatically becomes the 45-second shot timer for the shooter due to fire. Match mode silences notifications and reduces <strong>Live</strong> to the target and score.
+    </p>
 
-      <h3><span class="step-label">Step 1</span> Find your name and target</h3>
-      <p>Enter your name once in iXring. The app matches it against the squad list automatically—and if there is a near miss, such as a dropped letter, it suggests the match under <strong>‘Is this you?’</strong>. When your relay comes up, iXring takes you straight to your assigned target and position. Between relays, it shows the firing line.</p>
+    <h3>Shared visibility with officials</h3>
+    <p>
+      Whenever a shot is questioned, your scorecard strip on <strong>Live</strong> marks it with the reason displayed beside it. Tapping <strong>Ask</strong> beside the stage clock submits a ruling request without leaving your target or interrupting your timer. Tapping any tile in the dock opens that competitor’s target, with their name displayed in the corner.
+    </p>
 
-      <h3><span class="step-label">Step 2</span> Use the firing-point screen</h3>
-      <ul>
-        <li><strong>Constant target scale:</strong> Your target never changes size—not when preparation turns to commence fire, not when you convert sighters, and not when you glance at a neighbour’s target. A fixed scale makes it easier to read a group mid-string.</li>
-        <li><strong>7-second delay countdown:</strong> The delay shows as a countdown, and any second shot fired inside it is reported as the rules require.</li>
-        <li><strong>Convertible sighters:</strong> Decisions are made from a sheet that keeps your target in view.</li>
-        <li><strong>Stage clock:</strong> Run the clock on your own, or let it follow the director’s clock when the line is under central control. In pair fire, it automatically becomes the 45-second shot timer for whoever is due to fire.</li>
-        <li><strong>Match mode:</strong> Silences your phone and strips the screen down to just the target and your score.</li>
-      </ul>
+    <h3>Rule-compliant weather logging</h3>
+    <p>
+      When paired with a Kestrel meter on <strong>Weather for this relay</strong>, iXring calculates density altitude and records wind and weather data against every shot. During your own relay, wind and weather readings remain hidden to comply with rules governing electronic devices at the firing point. Once the relay ends, the data appears as a graph tracing the wind throughout your string.
+    </p>
 
-      <h3><span class="step-label">Step 3</span> See what officials see and request a ruling</h3>
-      <p>If one of your shots is questioned, your own scorecard marks it with the reason shown beside it. To question a shot or report a missing one, tap <strong>Ask</strong> beside the clock; your request is sent to officials without leaving your target screen or stopping your timer. You can also tap any tile in the dock to view another competitor’s target, with their name shown in the corner.</p>
+    <h3>Personal logs and review</h3>
+    <p>
+      Every shot is saved as it arrives into a <strong>Session</strong> in your <strong>Log</strong>, named for the event, match, relay, and shooter. It includes all figures provided by ShotMarker’s analysis box, plus a group box you can draw around any subset of shots. A ‘Record’ zoom excludes sighters from view. Each shot displays its distance from centre and the wind at the moment it was fired, and all data may be exported as CSV from <strong>Export</strong>. The ShotMarker tab inside <strong>Log</strong> lists each <strong>Saved string</strong> stored on the access point.
+    </p>
+    <p>
+      Following the event, <strong>Results</strong> retains the standings and each relay’s record on your phone. Should a score ever be questioned, tapping ‘Shots’ beside any competitor’s name opens their <strong>Old target</strong> for each relay, together with the reasons for any flagged shots.
+    </p>
 
-      <h3>Log wind and weather (within the rules)</h3>
-      <p>When paired with a Kestrel weather meter, iXring displays density altitude and records wind and weather alongside every shot. During your own relay, wind and weather readings stay hidden to comply with rules restricting electronic devices at the firing point. As soon as your relay ends, they appear as a graph showing the wind throughout your string.</p>
+    <h3>Practice under match conditions</h3>
+    <p>
+      From <strong>Home</strong>, choose <strong>Start practice</strong> to open <strong>Practice</strong>, then select <strong>Single practice</strong> or <strong>Pair practice</strong>. Stage times are calculated automatically from the selected course of fire and rulebook, and the preparation period can be run just as in competition. Practice sessions may be rescored against an alternative target face, and every session retains its custom name and notes.
+    </p>
 
-      <h3>Review your saved strings</h3>
-      <p>Every shot is saved as it arrives into a <strong>Log</strong> entry named for the event, match, relay, and shooter. You get every figure found in ShotMarker’s analysis box, plus a group box you can draw around any part of your group. A <strong>Record</strong> zoom hides sighters from view. Each shot lists its distance from centre and the wind at the moment it was fired, and all data exports as CSV. A second tab lists strings saved on the access point.</p>
-      <p>After the event, <strong>Results</strong> keeps the standings and every relay’s record on your phone. If a score is ever questioned later, tapping <strong>Shots</strong> beside any competitor’s name shows their target for each relay, including the reasons for any flagged shots.</p>
+    <h2>For Spectators</h2>
+    <p>
+      Open <strong>Watch the line</strong> from <strong>Home</strong> to reach <strong>Spectate</strong>. Spectators can follow the entire firing line or focus on a single target by searching for the shooters’ names, as in the V2 Finale. During pair fire, both shooters’ scores are visible side by side, and the clock stays synchronized with the director’s.
+    </p>
 
-      <h3>Practise under match conditions</h3>
-      <p>During practice, stage times are calculated automatically from the course of fire and rulebook, and the preparation period can run exactly as it would in competition. You can rescore any practice session as a different target face, and every session retains its name and notes.</p>
-    </section>
-
-    <section id="spectators">
-      <h2>4. For Spectators</h2>
-      <p>Spectators can follow the entire firing line or select a single target by the shooters’ names, as at the V2 Finale. In pair fire, both shooters’ scores appear side by side, and the clock stays synchronized with the match director’s.</p>
-    </section>
-
-    <div class="note" id="what-stays-shotmarker">
-      <h2>5. What Remains ShotMarker’s</h2>
-      <p>The scores, shot positions, and primary archive remain ShotMarker’s. Wherever the access point and iXring disagree, the access point is authoritative. iXring adds match-day management and verifiable proof behind each score, and the statistics office’s results remain the official ones.</p>
+    <div class="note">
+      <h2>What Remains ShotMarker’s</h2>
+      <p>
+        Scores, shot positions, and the primary archive remain the property of ShotMarker. Wherever the access point and iXring disagree, the access point is authoritative. iXring adds match-day administration and verifiable integrity behind each score, and the statistics office’s published results remain official.
+      </p>
     </div>
 
     <footer>
-      <p>iXring User Guide &mdash; Written in Oxford English for first-time users.</p>
+      <p>iXring User Guide &mdash; Edited in Oxford English.</p>
     </footer>
   </main>
 </body>
 </html>
+
