@@ -88,6 +88,25 @@
       margin-bottom: 1.5rem;
     }
 
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.75rem;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
     .note {
       background: var(--surface);
       border-left: 4px solid var(--accent);
@@ -238,10 +257,76 @@
       </p>
     </div>
 
+    <h2>Screen Reference (27 Screens)</h2>
+    <p>
+      Screen names below match each screen’s own heading in the code, or the browser-tab title where no heading is shown. Excluded from the count: the first-launch wordmark screen, the menu from the middle footer button, and sheets rising over <strong>Live</strong> (such as <strong>Ask</strong> and End practice).
+    </p>
+
+    <h3>Main tabs (footer)</h3>
+    <table>
+      <thead><tr><th>Screen</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Home</td><td>First screen: connection, event, Watch the line, Start practice, Match Director</td></tr>
+        <tr><td>Target</td><td>Access point address, target, recording, batteries, and signal</td></tr>
+        <tr><td>Results</td><td>Standings by class, kept events, and relay records</td></tr>
+        <tr><td>Log</td><td>Sessions, plus the ShotMarker tab of strings saved on the access point</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Shooting</h3>
+    <table>
+      <thead><tr><th>Screen</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Live</td><td>Target, scorecard strip, dock, and stage clock</td></tr>
+        <tr><td>Practice</td><td>Choosing single or pair practice</td></tr>
+        <tr><td>Single practice</td><td>Practice setup for one shooter</td></tr>
+        <tr><td>Pair practice</td><td>Practice setup for two or three shooters</td></tr>
+        <tr><td>Who are you?</td><td>Finding your name in a running match</td></tr>
+        <tr><td>Find yourself</td><td>Finding your name in the event’s entry list</td></tr>
+        <tr><td>Spectate</td><td>Following the line or a pair by name</td></tr>
+        <tr><td>Weather for this relay</td><td>Kestrel connection and readings</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Match Director</h3>
+    <table>
+      <thead><tr><th>Screen</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Match Director</td><td>Events and access point</td></tr>
+        <tr><td>Event</td><td>Event page: setup status, Send and start, and shot integrity</td></tr>
+        <tr><td>Event and matches</td><td>Name, rules, firing, distance, matches, relays, and aggregates</td></tr>
+        <tr><td>Competitors</td><td>Line, classes, entries, and squadding</td></tr>
+        <tr><td>Run the match</td><td>Director’s screen during a match day</td></tr>
+        <tr><td>Access point</td><td>Firmware, batteries, target numbering, and clean-up</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Looking closer</h3>
+    <table>
+      <thead><tr><th>Screen</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Shot diagnostics</td><td>Evidence and rulings for a single shot</td></tr>
+        <tr><td>Frame health</td><td>Frame grade and sensor measurements</td></tr>
+        <tr><td>Sensor monitor</td><td>Hub sensor test</td></tr>
+        <tr><td>Calibrate</td><td>Moving a target’s shots to the aiming point</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Records</h3>
+    <table>
+      <thead><tr><th>Screen</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Session</td><td>One relay or practice in your Log</td></tr>
+        <tr><td>Saved string</td><td>String from the Log’s ShotMarker tab</td></tr>
+        <tr><td>Old target</td><td>Read-only target from a fired match</td></tr>
+        <tr><td>Export</td><td>CSV, competitor file, and evidence file</td></tr>
+        <tr><td>Settings</td><td>Details, preferences, and match data on this phone</td></tr>
+      </tbody>
+    </table>
+
     <footer>
       <p>iXring User Guide &mdash; Edited in Oxford English.</p>
     </footer>
   </main>
 </body>
 </html>
-
